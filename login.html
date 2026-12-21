@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Admin</title>
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="login-page">
+
+<div class="login-container">
+
+<h1>Login do Sistema</h1>
+
+<input type="email" id="email" placeholder="Email">
+<div class="senha-container">
+    <input type="password" id="senha" placeholder="Senha">
+    <span class="toggle-senha" onclick="toggleSenha()">👁</span>
+</div>
+
+<button onclick="login()">Entrar</button>
+
+<p id="erro"></p>
+
+</div>
+
+<!-- FIREBASE -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<!-- FIREBASE INIT -->
+<script src="./js/firebase.js"></script>
+
+<!-- LOGIN -->
+<script src="./js/login.js"></script>
+
+<!-- GUARD (EVITA LOOP ENTRE LOGIN E INDEX) -->
+<script>
+firebase.auth().onAuthStateChanged((user) => {
+
+    const path = window.location.pathname;
+
+    if (user && path.includes("login.html")) {
+        window.location.href = "index.html";
+    }
+
+});
+</script>
+
+</body>
+</html>

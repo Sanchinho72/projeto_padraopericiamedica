@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Disponibilidades</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<header class="cabecalho-agendamentos">
+
+    <div class="fundo-cabecalho">
+
+        <h1>Disponibilidades</h1>
+
+        <p>
+            Escolha a data e gerencie os horários disponíveis
+        </p>
+
+    </div>
+
+</header>
+
+<div class="main">
+<input type="date" id="data">
+
+<br><br>
+
+<!-- HORÁRIOS -->
+<div id="horarios"></div>
+
+<br>
+
+<!-- SALVAR -->
+<button onclick="salvar()">Salvar</button>
+
+<!-- FIREBASE -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<!-- SEU FIREBASE -->
+<script src="js/firebase.js"></script>
+
+<!-- JS DA PAGINA -->
+<script src="js/disponibilidades.js"></script>
+</div>
+</body>
+</html>

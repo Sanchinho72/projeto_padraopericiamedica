@@ -1,0 +1,1268 @@
+
+/* =========================================
+   RESET E CONFIGURAÇÕES GERAIS
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+/* =========================================
+   CONTAINER E ÁREA PRINCIPAL
+========================================= */
+
+.container {
+    width: 100%;
+    min-height: 100vh;
+}
+
+.main {
+    width: 100%;
+    padding: 30px;
+}
+
+/* =========================================
+   CABEÇALHO GERAL
+========================================= */
+
+header {
+    margin-bottom: 6px;
+    padding: 4px 0 6px;
+    text-align: center;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+header h1 {
+    font-family: "Nunito", sans-serif;
+    font-size: 40px;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: 1px;
+}
+
+header p {
+    font-family: "Nunito", sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: #000;
+    margin-top: 8px;
+}
+
+/* =========================================
+   CARDS DO MENU
+========================================= */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 40px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 340px;
+
+    text-decoration: none;
+    background: #ECECEC;
+
+    border-radius: 16px;
+    overflow: hidden;
+
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.10);
+    transition: 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px) scale(1.02);
+}
+
+.card-img {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+}
+
+.card-content {
+    min-height: 90px;
+    padding: 20px 15px;
+    text-align: left;
+}
+
+.card-content h3 {
+    font-family: "Nunito", sans-serif;
+    font-weight: 700;
+    font-size: 25px;
+    margin-bottom: 10px;
+    color: #000;
+}
+
+.card-content p {
+    font-family: "Nunito", sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    color: #000;
+}
+
+/* IMAGENS DOS CARDS */
+
+.card-agendamentos .card-img {
+    background-image: url("../img/1.png");
+}
+
+.card-disponibilidades .card-img {
+    background-image: url("../img/2.png");
+}
+
+.card-link .card-img {
+    background-image: url("../img/3.png");
+}
+
+/* =========================================
+   BOTÕES DE LINK E CÓPIA
+========================================= */
+
+.btn-link {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 18px;
+
+    background: #CF97A0;
+    color: white;
+
+    font-family: "Nunito", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+
+    border-radius: 10px;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.btn-link:hover {
+    background: #D9A3AC;
+    transform: scale(1.03);
+}
+
+.btn-copy {
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px 18px;
+
+    background: #16a34a;
+    color: white;
+
+    border: none;
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    font-family: "Nunito", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+
+    transition: 0.2s;
+}
+
+.btn-copy:hover {
+    background: #15803d;
+    transform: scale(1.03);
+}
+
+.notificacao {
+    height: 0;
+    margin-top: 10px;
+    overflow: hidden;
+
+    font-family: "Nunito", sans-serif;
+    font-size: 14px;
+    color: #16a34a;
+    font-weight: 700;
+
+    transition: 0.3s;
+}
+
+.notificacao.ativo {
+    height: 20px;
+}
+
+/* =========================================
+   LISTA DE AGENDAMENTOS
+========================================= */
+
+.lista-agendamentos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 280px));
+    gap: 20px;
+    margin-top: 20px;
+    align-items: start;
+}
+
+.card-agendamento {
+    width: 100%;
+    padding: 18px;
+
+    background: white;
+    border-radius: 18px;
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.10);
+    transition: 0.2s;
+}
+
+.card-agendamento:hover {
+    transform: translateY(-4px);
+}
+
+.card-agendamento h3 {
+    font-size: 18px;
+    color: #CF97A0;
+    margin-bottom: 15px;
+}
+
+.card-agendamento p {
+    font-size: 14px;
+    margin: 7px 0;
+    color: #000;
+}
+
+/* =========================================
+   PAGAMENTO
+========================================= */
+
+.pagamento {
+    margin-top: 15px;
+    padding: 8px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.pago {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.pendente {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* =========================================
+   STATUS DA CONSULTA
+========================================= */
+
+.consulta {
+    margin-top: 10px;
+    padding: 8px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.agendada {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.finalizada {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.cancelada {
+    background: #e2e8f0;
+    color: #000;
+}
+
+.nao_compareceu {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* =========================================
+   BOTÕES DOS AGENDAMENTOS
+========================================= */
+
+.card-agendamento button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #CF97A0;
+    color: white;
+    cursor: pointer;
+}
+
+.card-agendamento button:hover {
+    background: #ECECEC;
+}
+
+.btn-excluir {
+    background: #dc2626 !important;
+}
+
+.btn-excluir:hover {
+    background: #b91c1c !important;
+}
+
+.btn-bloqueado {
+    background: #94a3b8 !important;
+    color: #e2e8f0 !important;
+    cursor: not-allowed !important;
+    opacity: 0.7;
+}
+
+.btn-bloqueado:hover {
+    background: #94a3b8 !important;
+}
+
+/* =========================================
+   PÁGINA DE AGENDAMENTO DO CLIENTE
+========================================= */
+
+/*
+   Este container ocupa toda a tela.
+   O formulário e o cabeçalho ficam centralizados
+   horizontalmente, independentemente da largura.
+*/
+
+.pagina-agendamento {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    max-width: none;
+    min-height: 100vh;
+
+    margin: 0;
+    padding: 30px 20px;
+}
+
+/* CABEÇALHO DO AGENDAMENTO */
+
+.pagina-agendamento .topo-agendamento {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+    max-width: 650px;
+
+    margin: 0 auto;
+    padding: 30px;
+
+    background: #F5D5DA;
+    color: #000;
+
+    text-align: center;
+
+    border-radius: 20px 20px 0 0;
+}
+
+.pagina-agendamento .topo-agendamento h1 {
+    margin: 0 0 5px;
+
+    font-size: 34px;
+    font-weight: 800;
+    color: #000;
+}
+
+.pagina-agendamento .topo-agendamento p {
+    margin: 0;
+
+    font-size: 18px;
+    color: #000;
+}
+
+/* FORMULÁRIO */
+
+.pagina-agendamento .form-agendamento {
+    display: block;
+
+    width: 100%;
+    max-width: 650px;
+
+    margin: 0 auto;
+    padding: 35px;
+
+    background: #fff;
+
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.pagina-agendamento .form-agendamento h2 {
+    margin-top: 20px;
+    margin-bottom: 15px;
+
+    font-size: 20px;
+    color: #0f172a;
+}
+
+.pagina-agendamento .form-agendamento label {
+    display: block;
+
+    margin-top: 18px;
+    margin-bottom: 5px;
+
+    font-weight: 600;
+    color: #000;
+}
+
+/* CAMPOS DO FORMULÁRIO */
+
+.pagina-agendamento .form-agendamento input,
+.pagina-agendamento .form-agendamento select {
+    display: block;
+
+    width: 100%;
+    padding: 12px 14px;
+    margin-top: 8px;
+    margin-bottom: 10px;
+
+    border: 1px solid #ddd;
+    border-radius: 10px;
+
+    background: #fff;
+    color: #000;
+
+    font-size: 15px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.pagina-agendamento .form-agendamento input:focus,
+.pagina-agendamento .form-agendamento select:focus {
+    border-color: #CF97A0;
+    box-shadow: 0 0 0 3px rgba(207, 151, 160, 0.2);
+}
+
+/* FINALIDADE */
+
+#finalidade {
+    position: relative;
+    z-index: 1;
+}
+
+#finalidadeOutro {
+    position: relative;
+    z-index: 10;
+    margin-top: 5px;
+}
+
+#nome,
+#telefone,
+#nome_parceiro,
+#telefone_parceiro {
+    position: relative;
+    z-index: 10;
+}
+
+/* BOTÃO CONTINUAR */
+
+.pagina-agendamento #btnContinuar {
+    display: block;
+
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: #CF97A0;
+    color: white;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.pagina-agendamento #btnContinuar:hover {
+    background: #BD8490;
+    transform: translateY(-2px);
+}
+
+/* ASSINATURA */
+
+.assinatura {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    margin-top: 18px;
+    opacity: 0.55;
+}
+
+.assinatura::before,
+.assinatura::after {
+    content: "";
+
+    width: 55px;
+    height: 1px;
+
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.assinatura span {
+    font-family: Georgia, serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: #fff;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.assinatura small {
+    display: none;
+}
+
+/* =========================================
+   FILTROS DE AGENDAMENTO
+========================================= */
+
+.filtros-agendamento {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.filtros-agendamento button {
+    padding: 12px 22px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: #CF97A0;
+    color: white;
+
+    font-family: "Nunito", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.filtros-agendamento button:hover {
+    background: #ECECEC;
+    transform: translateY(-2px);
+}
+
+.filtros-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.filtro-data input {
+    padding: 12px 16px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+
+    font-family: "Nunito", sans-serif;
+    font-size: 16px;
+}
+
+/* =========================================
+   DASHBOARD
+========================================= */
+
+.header-dashboard {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 30px 10px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.header-dashboard h1 {
+    font-size: 34px;
+    color: #0f172a;
+    font-weight: 700;
+}
+
+.header-dashboard p {
+    margin-top: 6px;
+    color: #000;
+    font-size: 15px;
+}
+
+.data-hora {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+
+    margin-top: 12px;
+
+    font-size: 14px;
+    color: #000;
+}
+
+.data-hora span {
+    padding: 6px 12px;
+    background: #e2e8f0;
+    border-radius: 999px;
+}
+
+/* SAIR */
+
+.btn-logout {
+    margin-top: 100px;
+    margin-left: -170px;
+    padding: 13px 22px;
+
+    background: #e74c3c;
+    color: white;
+
+    border: none;
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    font-family: "Nunito", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+
+    transition: 0.2s;
+}
+
+.btn-logout:hover {
+    background: #c0392b;
+    transform: scale(1.03);
+}
+
+/* =========================================
+   LOGIN
+========================================= */
+
+body.login-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.login-container {
+    width: 320px;
+    padding: 40px;
+
+    background: white;
+    border-radius: 12px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+.login-container h1 {
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+.login-container input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+
+    border: 1px solid #ccc;
+    border-radius: 8px;
+
+    outline: none;
+    transition: 0.2s;
+}
+
+.login-container input:focus {
+    border-color: #CF97A0;
+}
+
+.login-container button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+
+    background: #CF97A0;
+    color: white;
+
+    border: none;
+    border-radius: 8px;
+
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.login-container button:hover {
+    background: #D9A3AC;
+}
+
+#erro {
+    margin-top: 10px;
+    color: #e74c3c;
+    font-size: 14px;
+}
+
+/* =========================================
+   DISPONIBILIDADES
+========================================= */
+
+h1 {
+    text-align: center;
+    margin-top: 20px;
+    color: #0f172a;
+    font-size: 28px;
+}
+
+#container {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 10px;
+}
+
+.dia-card {
+    margin-bottom: 15px;
+    padding: 20px;
+
+    background: white;
+    border-radius: 12px;
+
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.dia-card h3 {
+    margin-bottom: 10px;
+    color: #CF97A0;
+    text-transform: capitalize;
+}
+
+.dia-card label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.dia-card input[type="time"] {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+/* HORÁRIOS */
+
+#horarios {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+
+    max-width: 900px;
+    gap: 12px;
+
+    margin: 20px auto;
+    padding: 15px;
+}
+
+#horarios label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 12px;
+
+    background: white;
+    color: #CF97A0;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+#horarios label:hover {
+    transform: translateY(-2px);
+    background: #f8fafc;
+}
+
+#horarios input[type="checkbox"] {
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+/* CALENDÁRIO */
+
+input[type="date"] {
+    display: block;
+
+    margin: 15px auto;
+    padding: 10px 14px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+
+    font-size: 14px;
+    outline: none;
+}
+
+/* BOTÕES GERAIS */
+
+button {
+    padding: 12px 25px;
+
+    background: #CF97A0;
+    color: white;
+
+    border: none;
+    border-radius: 10px;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #D9A3AC;
+}
+
+/* BOTÃO DIRETO NO BODY */
+
+body > button {
+    display: block;
+    margin: 25px auto;
+
+    font-weight: bold;
+}
+
+body > button:hover {
+    transform: scale(1.03);
+}
+
+/* =========================================
+   BOAS-VINDAS
+========================================= */
+
+.boas-vindas {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    background: radial-gradient(circle at center, #fff 0%, #f1f5f9 100%);
+
+    text-align: center;
+    pointer-events: none;
+
+    animation: enter 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.boas-vindas h1 {
+    font-size: 46px;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: 1px;
+
+    animation: slideUp 0.5s ease forwards;
+}
+
+.boas-vindas .linha {
+    width: 320px;
+    height: 2px;
+
+    margin: 18px 0;
+
+    background: linear-gradient(90deg, transparent, #CF97A0, transparent);
+
+    animation: fadeIn 0.6s ease forwards;
+}
+
+.boas-vindas p {
+    font-size: 20px;
+    color: #000;
+
+    animation: fadeIn 0.7s ease forwards;
+}
+
+.boas-vindas.saindo {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    animation: exit 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ANIMAÇÕES */
+
+@keyframes enter {
+    from {
+        opacity: 0;
+        transform: scale(1.05);
+        filter: blur(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes exit {
+    from {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(0.98);
+        filter: blur(8px);
+        visibility: hidden;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* =========================================
+   SENHA
+========================================= */
+
+.senha-container {
+    position: relative;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.senha-container input {
+    display: block;
+    width: 100%;
+
+    padding: 12px 45px 12px 12px;
+
+    border: 1px solid #ccc;
+    border-radius: 8px;
+
+    outline: none;
+}
+
+.toggle-senha {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    height: 100%;
+
+    transform: translateY(-50%);
+
+    font-size: 18px;
+    color: #000;
+
+    cursor: pointer;
+    user-select: none;
+}
+
+/* =========================================
+   CABEÇALHO COM IMAGEM
+========================================= */
+
+.cabecalho {
+    position: relative;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    height: 220px;
+    margin-bottom: 20px;
+    padding: 30px;
+
+    overflow: hidden;
+    border-radius: 20px;
+
+    background-image: url("../img/doutora.png");
+    background-size: 16%;
+    background-repeat: no-repeat;
+    background-position: right center;
+    background-color: #F5D5DA;
+}
+
+.fundo-cabecalho {
+    position: relative;
+    z-index: 2;
+}
+
+.fundo-cabecalho h1 {
+    margin: 0;
+    font-size: 35px;
+}
+
+.fundo-cabecalho p {
+    margin: 5px 0;
+}
+
+/* =========================================
+   CABEÇALHO DOS AGENDAMENTOS
+========================================= */
+
+.cabecalho-agendamentos {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    height: 220px;
+    margin-bottom: 20px;
+    padding: 30px;
+
+    overflow: hidden;
+
+    background: #F5D5DA;
+    border-radius: 20px;
+
+    text-align: center;
+}
+
+.cabecalho-agendamentos::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background-image: url("../img/banner.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+
+    opacity: 0.5;
+    z-index: 0;
+}
+
+.cabecalho-agendamentos h1,
+.cabecalho-agendamentos p {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+}
+
+.cabecalho-agendamentos h1 {
+    margin-bottom: 8px;
+}
+
+.cabecalho-agendamentos p {
+    margin: 0;
+}
+
+/* =========================================
+   PESQUISA DE PACIENTE
+========================================= */
+
+.pesquisa-paciente {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    margin: 20px 0;
+
+    box-sizing: border-box;
+}
+
+.pesquisa-paciente input {
+    flex: 1;
+    min-width: 0;
+    height: 48px;
+
+    padding: 0 16px;
+
+    border: 1px solid #dcdfe5;
+    border-radius: 10px;
+
+    background: #fff;
+    color: #333;
+
+    font-family: "Nunito", sans-serif;
+    font-size: 15px;
+
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.pesquisa-paciente input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+.pesquisa-paciente button {
+    height: 48px;
+    padding: 0 24px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #2563eb;
+    color: white;
+
+    font-family: "Nunito", sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.pesquisa-paciente button:hover {
+    background: #1d4ed8;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+/* TABLETS E CELULARES */
+
+@media (max-width: 800px) {
+
+    .main {
+        padding: 20px;
+    }
+
+    .lista-agendamentos {
+        grid-template-columns: 1fr;
+    }
+
+    .link-cliente {
+        position: static;
+        width: 300px;
+        margin-top: 20px;
+    }
+}
+
+/* PÁGINA DE AGENDAMENTO */
+
+@media (max-width: 700px) {
+
+    .pagina-agendamento {
+        width: 100%;
+        min-height: 100vh;
+        padding: 10px;
+
+        justify-content: flex-start;
+    }
+
+    .pagina-agendamento .topo-agendamento,
+    .pagina-agendamento .form-agendamento {
+        width: 100%;
+        max-width: 650px;
+    }
+
+    .pagina-agendamento .topo-agendamento {
+        padding: 20px;
+    }
+
+    .pagina-agendamento .topo-agendamento h1 {
+        font-size: 28px;
+    }
+
+    .pagina-agendamento .topo-agendamento p {
+        font-size: 16px;
+    }
+
+    .pagina-agendamento .form-agendamento {
+        padding: 20px;
+    }
+}
+
+/* PESQUISA EM CELULARES */
+
+@media (max-width: 480px) {
+
+    .pesquisa-paciente {
+        flex-direction: column;
+    }
+
+    .pesquisa-paciente input,
+    .pesquisa-paciente button {
+        width: 100%;
+    }
+}
+
+/* TELAS MUITO PEQUENAS */
+
+@media (max-width: 400px) {
+
+    .pagina-agendamento {
+        padding: 8px;
+    }
+
+    .pagina-agendamento .topo-agendamento {
+        padding: 18px;
+    }
+
+    .pagina-agendamento .topo-agendamento h1 {
+        font-size: 24px;
+    }
+
+    .pagina-agendamento .form-agendamento {
+        padding: 16px;
+    }
+}

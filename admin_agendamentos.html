@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Painel de Agendamentos</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- FONTES -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
+        rel="stylesheet"
+    >
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <main class="main">
+
+            <!-- ============================ -->
+            <!-- CABEÇALHO -->
+            <!-- ============================ -->
+
+            <header class="cabecalho-agendamentos">
+
+                <div class="fundo-cabecalho">
+
+                    <h1>AGENDAMENTOS</h1>
+
+                    <p>Gerencie suas consultas</p>
+
+                </div>
+
+            </header>
+
+
+            <!-- ============================ -->
+            <!-- FILTROS E PESQUISA -->
+            <!-- ============================ -->
+
+            <div class="filtros-container">
+
+                <!-- BOTÕES DE FILTRO -->
+
+                <div class="filtros-agendamento">
+
+                    <button onclick="filtrarAgendamentos('hoje')">
+                        Hoje
+                    </button>
+
+                    <button onclick="filtrarAgendamentos('mes')">
+                        Mês
+                    </button>
+
+                    <button onclick="filtrarAgendamentos('pendente')">
+                        Pendentes
+                    </button>
+
+                    <button onclick="filtrarAgendamentos('pago')">
+                        Pagas
+                    </button>
+
+                    <button onclick="filtrarAgendamentos('finalizada')">
+                        Finalizadas
+                    </button>
+
+                    <button onclick="filtrarAgendamentos('falta')">
+                        Faltas
+                    </button>
+
+                </div>
+
+
+                <!-- ============================ -->
+                <!-- PESQUISA POR PACIENTE -->
+                <!-- ============================ -->
+
+                
+                <div class="pesquisa-paciente">
+
+                    <input
+                        type="text"
+                        id="pesquisaPaciente"
+                        placeholder="Pesquisar paciente pelo nome..."
+                        autocomplete="off"
+                        oninput="pesquisarPaciente(this.value)"
+                        onkeydown="if(event.key === 'Enter') { event.preventDefault(); pesquisarPaciente(this.value); }"
+                    >
+
+                    <button
+                        type="button"
+                        onclick="pesquisarPaciente(document.getElementById('pesquisaPaciente').value)"
+                    >
+                        Pesquisar
+                    </button>
+
+                </div>
+
+
+
+                <!-- ============================ -->
+                <!-- FILTRO POR DATA -->
+                <!-- ============================ -->
+
+                <div class="filtro-data">
+
+                    <input
+                        type="date"
+                        id="filtroData"
+                        onchange="filtrarPorData(this.value)"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- ============================ -->
+            <!-- LISTA DE AGENDAMENTOS -->
+            <!-- ============================ -->
+
+            <section
+                id="listaAgendamentos"
+                class="lista-agendamentos"
+            >
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- ============================ -->
+    <!-- FIREBASE -->
+    <!-- ============================ -->
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+
+    <!-- ============================ -->
+    <!-- CONFIGURAÇÃO FIREBASE -->
+    <!-- ============================ -->
+
+    <script src="./js/firebase.js"></script>
+
+
+    <!-- ============================ -->
+    <!-- JAVASCRIPT DOS AGENDAMENTOS -->
+    <!-- ============================ -->
+
+   <script src="./js/admin_agendamentos.js?v=7"></script>
+
+
+</body>
+
+</html>

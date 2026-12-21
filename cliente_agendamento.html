@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Agendamento</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- BOAS-VINDAS -->
+
+    <div class="boas-vindas" id="boasVindas">
+        <h1>Seja Bem-Vindo</h1>
+        <div class="linha"></div>
+        <p>Vamos realizar seu agendamento</p>
+    </div>
+
+
+    <div class="pagina-agendamento">
+
+        <!-- CABEÇALHO -->
+
+        <header class="topo-agendamento">
+
+            <h1>Agendamento Online</h1>
+
+            <p>Preencha seus dados para marcar sua consulta</p>
+
+            <div class="assinatura">
+                <span>PADRÃO PERÍCIA MÉDICA • DR. GLÓRIA DIAS</span>
+            </div>
+
+        </header>
+
+
+        <!-- FORMULÁRIO -->
+
+        <section class="form-agendamento">
+
+            <h2>Dados do paciente</h2>
+
+            <label>Nome completo:</label>
+
+            <input
+                type="text"
+                id="nome"
+                placeholder="Digite seu nome"
+            >
+
+
+            <label>Telefone:</label>
+
+            <input
+                type="text"
+                id="telefone"
+                placeholder="(00) 00000-0000"
+                maxlength="15"
+            >
+
+
+            <h2>Finalidade</h2>
+
+            <select id="finalidade">
+
+                <option value="">Selecione uma opção:</option>
+
+                <option value="BPC LOAS">BPC LOAS</option>
+
+                <option value="AUXILIO DOENÇA">AUXILIO DOENÇA</option>
+
+                <option value="AUXILIO ACIDENTE">AUXILIO ACIDENTE</option>
+
+                <option value="SEGURO DE VIDA INDIVIDUAL">
+                    SEGURO DE VIDA INDIVIDUAL
+                </option>
+
+                <option value="SEGURO DE VIDA COLETIVO">
+                    SEGURO DE VIDA COLETIVO
+                </option>
+
+                <option value="SEGURO RCF">SEGURO RCF</option>
+
+                <option value="Outro">OUTRO</option>
+
+            </select>
+
+
+            <input
+                type="text"
+                id="finalidadeOutro"
+                placeholder="Digite qual é a finalidade"
+                style="display:none;"
+            >
+
+
+            <h2>Dados do parceiro</h2>
+
+            <label>Nome completo:</label>
+
+            <input
+                type="text"
+                id="nome_parceiro"
+                placeholder="Digite seu nome"
+            >
+
+
+            <label>Telefone do parceiro (opcional):</label>
+
+            <input
+                type="text"
+                id="telefone_parceiro"
+                placeholder="(00) 00000-0000"
+                maxlength="15"
+            >
+
+
+            <h2>Escolha a data da consulta</h2>
+
+            <input
+                type="date"
+                id="dataAgendamento"
+            >
+
+
+            <h2>Escolha o horário</h2>
+
+            <select id="horario">
+
+                <option value="">Selecione um horário:</option>
+
+            </select>
+
+
+            <button id="btnContinuar" type="button">
+                Continuar
+            </button>
+
+        </section>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- FIREBASE -->
+    <!-- ========================= -->
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+
+    <!-- CONFIGURAÇÃO FIREBASE -->
+
+    <script src="./js/firebase.js"></script>
+
+
+    <!-- ========================= -->
+    <!-- FINALIDADE OUTRO -->
+    <!-- ========================= -->
+
+    <script>
+
+        const finalidade = document.getElementById("finalidade");
+
+        const finalidadeOutro = document.getElementById("finalidadeOutro");
+
+        finalidade.addEventListener("change", () => {
+
+            if (finalidade.value === "Outro") {
+
+                finalidadeOutro.style.display = "block";
+
+            } else {
+
+                finalidadeOutro.style.display = "none";
+
+                finalidadeOutro.value = "";
+
+            }
+
+        });
+
+    </script>
+
+
+    <!-- ========================= -->
+    <!-- BIBLIOTECA PDF -->
+    <!-- ========================= -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+
+
+    <!-- ========================= -->
+    <!-- AGENDAMENTO E COMPROVANTE -->
+    <!-- ========================= -->
+
+    <script src="./js/comprovante-cliente.js?v=2"></script>
+
+</body>
+
+</html>
