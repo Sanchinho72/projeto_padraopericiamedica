@@ -66,6 +66,29 @@ function obterDataHoje() {
 
 
 // ============================
+// ORDENAR AGENDAMENTOS
+// ============================
+
+function ordenarAgendamentos(a, b) {
+
+    const dataA = a.dataConsulta || "";
+    const dataB = b.dataConsulta || "";
+
+    // Datas mais recentes primeiro
+    const compararData = dataB.localeCompare(dataA);
+
+    if (compararData !== 0) {
+        return compararData;
+    }
+
+    // Horários mais cedo primeiro
+    return (a.horarioConsulta || "").localeCompare(
+        b.horarioConsulta || ""
+    );
+}
+
+
+// ============================
 // MONTAR CONSULTA FIREBASE
 // ============================
 
@@ -155,9 +178,11 @@ function montarConsultaFirestore() {
         );
     }
 
+    // DATAS DECRESCENTES E HORÁRIOS CRESCENTES
+
     return consultaFirebase
         .orderBy("dataConsulta", "desc")
-        .orderBy("horarioConsulta", "desc");
+        .orderBy("horarioConsulta", "asc");
 }
 
 
@@ -169,7 +194,6 @@ async function carregarAgendamentos() {
 
     if (carregando) return;
 
-    // Invalida pesquisas anteriores.
     pesquisaId++;
 
     carregando = true;
@@ -292,7 +316,6 @@ async function carregarMaisAgendamentos() {
 
 function atualizarBotaoCarregarMais() {
 
-    // Durante a pesquisa global, não usamos paginação local.
     if (pesquisaAtual) {
 
         botaoCarregarMais.style.display = "none";
@@ -474,7 +497,6 @@ async function pesquisarPaciente(nome) {
 
     const idAtual = ++pesquisaId;
 
-    // Pesquisa apagada: volta para a listagem normal.
     if (!pesquisaAtual) {
 
         carregarAgendamentos();
@@ -499,7 +521,6 @@ async function pesquisarPaciente(nome) {
         return;
     }
 
-    // Usa o maior termo para reduzir os resultados encontrados.
     const termoPesquisa = termosValidos.reduce(
         (maior, atual) =>
             atual.length > maior.length ? atual : maior
@@ -516,7 +537,6 @@ async function pesquisarPaciente(nome) {
             .where("nomeBuscaPartes", "array-contains", termoPesquisa)
             .get();
 
-        // Impede que uma pesquisa antiga substitua a mais recente.
         if (idAtual !== pesquisaId) return;
 
         const encontrados = [];
@@ -529,7 +549,6 @@ async function pesquisarPaciente(nome) {
                 dados.nomePaciente
             );
 
-            // Todos os termos precisam aparecer no nome.
             const todosTermosEncontrados = termos.every(termo =>
                 nomeNormalizado.includes(termo)
             );
@@ -543,17 +562,9 @@ async function pesquisarPaciente(nome) {
             }
         });
 
-        // Ordena os resultados por data e horário.
-        encontrados.sort((a, b) => {
+        // MESMA ORDENAÇÃO DA LISTAGEM NORMAL
 
-            const dataA =
-                `${a.dataConsulta || ""} ${a.horarioConsulta || ""}`;
-
-            const dataB =
-                `${b.dataConsulta || ""} ${b.horarioConsulta || ""}`;
-
-            return dataB.localeCompare(dataA);
-        });
+        encontrados.sort(ordenarAgendamentos);
 
         listaAgendamentos = encontrados;
 
@@ -805,4 +816,3 @@ async function excluirAgendamento(id) {
 // ============================
 
 carregarAgendamentos();
-
