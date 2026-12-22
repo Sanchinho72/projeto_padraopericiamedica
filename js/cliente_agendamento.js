@@ -141,21 +141,15 @@ aplicarMascaraTelefone(telefoneParceiroInput);
 function gerarHorarios(dia) {
     let horarios = [];
 
-    if (dia >= 1 && dia <= 5) {
+    // SEGUNDA A SÁBADO
+    if (dia >= 1 && dia <= 6) {
+
         for (let h = 10; h < 19; h++) {
             for (let m of [0, 30]) {
+
+                // INTERVALO DAS 12:30
                 if (h === 12 && m === 30) continue;
 
-                horarios.push(
-                    `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`
-                );
-            }
-        }
-    }
-
-    if (dia === 6) {
-        for (let h = 14; h < 19; h++) {
-            for (let m of [0, 30]) {
                 horarios.push(
                     `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`
                 );
@@ -172,13 +166,16 @@ function gerarHorarios(dia) {
 // ============================
 
 if (dataInput) {
+
     dataInput.addEventListener("change", async function () {
+
         const data = this.value;
 
         horarioSelect.innerHTML =
             `<option value="">Selecione um horário</option>`;
 
         diaBloqueado = false;
+
         botao.disabled = false;
         botao.style.opacity = "1";
         botao.style.cursor = "pointer";
@@ -193,7 +190,9 @@ if (dataInput) {
 
         const dia = new Date(data + "T12:00:00").getDay();
 
+        // DOMINGO
         if (dia === 0) {
+
             diaBloqueado = true;
 
             horarioSelect.innerHTML =
@@ -209,6 +208,8 @@ if (dataInput) {
         let horarios = gerarHorarios(dia);
 
         try {
+
+            // BUSCAR HORÁRIOS BLOQUEADOS
             const doc = await db
                 .collection("bloqueios")
                 .doc(data)
@@ -218,8 +219,12 @@ if (dataInput) {
                 ? (doc.data().bloqueados || [])
                 : [];
 
-            horarios = horarios.filter(h => !bloqueados.includes(h));
+            horarios = horarios.filter(
+                h => !bloqueados.includes(h)
+            );
 
+
+            // BUSCAR HORÁRIOS OCUPADOS
             const ocupados = await db
                 .collection("horariosOcupados")
                 .where("data", "==", data)
@@ -227,29 +232,53 @@ if (dataInput) {
 
             const listaOcupados = [];
 
-            ocupados.forEach(doc => {
-                listaOcupados.push(doc.data().horario);
+            ocupados.forEach(documento => {
+                listaOcupados.push(documento.data().horario);
             });
 
+
+            // REMOVER HORÁRIOS OCUPADOS
             horarios = horarios.filter(
                 h => !listaOcupados.includes(h)
             );
+
+
+            // MOSTRAR HORÁRIOS DISPONÍVEIS
+            horariosSelectLimpar();
 
             horarios.forEach(h => {
                 horarioSelect.innerHTML +=
                     `<option value="${h}">${h}</option>`;
             });
 
+
+            // NENHUM HORÁRIO DISPONÍVEL
             if (horarios.length === 0) {
                 horarioSelect.innerHTML =
                     `<option value="">Não há horários disponíveis</option>`;
             }
 
         } catch (erro) {
-            console.error(erro);
-            alert("Erro ao carregar horários.");
+
+            console.error("Erro ao carregar horários:", erro);
+
+            horarioSelect.innerHTML =
+                `<option value="">Erro ao carregar horários</option>`;
+
+            alert("Erro ao carregar horários. Tente novamente.");
+
         }
     });
+}
+
+
+// ============================
+// LIMPAR SELECT DE HORÁRIOS
+// ============================
+
+function horariosSelectLimpar() {
+    horarioSelect.innerHTML =
+        `<option value="">Selecione um horário</option>`;
 }
 
 
@@ -273,7 +302,7 @@ function baixarComprovantePDF(dados, idAgendamento) {
         const largura = 170;
         let y = 25;
 
-        // Cabeçalho
+        // CABEÇALHO
         pdf.setFont("helvetica", "bold");
         pdf.setFontSize(18);
 
@@ -303,7 +332,8 @@ function baixarComprovantePDF(dados, idAgendamento) {
 
         y += 15;
 
-        // Dados do paciente
+
+        // DADOS DO PACIENTE
         pdf.setFont("helvetica", "bold");
         pdf.setFontSize(13);
         pdf.text("DADOS DO PACIENTE", margem, y);
@@ -327,7 +357,8 @@ function baixarComprovantePDF(dados, idAgendamento) {
 
         y += 8;
 
-        // Dados do acompanhante
+
+        // DADOS DO ACOMPANHANTE
         pdf.setFont("helvetica", "bold");
         pdf.setFontSize(13);
         pdf.text("DADOS DO ACOMPANHANTE", margem, y);
@@ -350,7 +381,8 @@ function baixarComprovantePDF(dados, idAgendamento) {
 
         y += 8;
 
-        // Dados da consulta
+
+        // DADOS DA CONSULTA
         pdf.setFont("helvetica", "bold");
         pdf.setFontSize(13);
         pdf.text("DADOS DA CONSULTA", margem, y);
@@ -379,7 +411,8 @@ function baixarComprovantePDF(dados, idAgendamento) {
 
         y += 12;
 
-        // Código de identificação
+
+        // CÓDIGO DE IDENTIFICAÇÃO
         pdf.setFont("helvetica", "bold");
         pdf.text("CODIGO DO AGENDAMENTO:", margem, y);
 
@@ -405,12 +438,16 @@ function baixarComprovantePDF(dados, idAgendamento) {
             { align: "center" }
         );
 
-        // Baixar arquivo
+
+        // BAIXAR PDF
         pdf.save(`comprovante-agendamento-${idAgendamento}.pdf`);
 
     } catch (erro) {
+
         console.error("Erro ao gerar PDF:", erro);
+
         alert("Ocorreu um erro ao gerar o comprovante.");
+
     }
 }
 
@@ -500,41 +537,55 @@ function mostrarComprovante(dados, idAgendamento) {
         </div>
     `;
 
-    // Esconder formulário
+
+    // ESCONDER FORMULÁRIO
     if (formulario) {
         formulario.style.display = "none";
     } else {
-        const areaFormulario = document.getElementById("listaAgendamentos");
-        if (areaFormulario) areaFormulario.style.display = "none";
+        const areaFormulario = document.querySelector(".form-agendamento");
+
+        if (areaFormulario) {
+            areaFormulario.style.display = "none";
+        }
     }
 
-    // Esconder boas-vindas
+
+    // ESCONDER BOAS-VINDAS
     const boasVindas = document.getElementById("boasVindas");
 
     if (boasVindas) {
         boasVindas.style.display = "none";
     }
 
+
     document.body.appendChild(conteudo);
 
     adicionarEstiloComprovante();
 
-    // Botão de PDF
+
+    // BOTÃO PDF
     document.getElementById("btnBaixarComprovante")
         .addEventListener("click", function () {
+
             baixarComprovantePDF(dados, idAgendamento);
+
         });
 
-    // Voltar ao início
+
+    // VOLTAR AO INÍCIO
     document.getElementById("btnNovoAgendamento")
         .addEventListener("click", function () {
+
             location.reload();
+
         });
+
 
     window.scrollTo({
         top: 0,
         behavior: "smooth"
     });
+
 }
 
 
@@ -730,11 +781,15 @@ if (botao) {
         const data = dataInput.value;
         const horario = horarioSelect.value;
 
+
+        // VALIDAR DATA
         if (isDataPassada(data)) {
             alert("Você não pode agendar em datas passadas!");
             return;
         }
 
+
+        // VALIDAR OUTRA FINALIDADE
         if (finalidade === "Outro") {
 
             if (!finalidadeOutro || !finalidadeOutro.value.trim()) {
@@ -745,22 +800,35 @@ if (botao) {
             finalidade = finalidadeOutro.value.trim();
         }
 
-        if (!nome || !telefone || !finalidade ||
-            !parceiro || !data || !horario) {
+
+        // VALIDAR CAMPOS
+        if (
+            !nome ||
+            !telefone ||
+            !finalidade ||
+            !parceiro ||
+            !data ||
+            !horario
+        ) {
 
             alert("Preencha todos os campos obrigatórios!");
             return;
+
         }
+
 
         try {
 
             botao.disabled = true;
             botao.innerText = "Salvando...";
 
+
+            // VERIFICAR SE O HORÁRIO JÁ ESTÁ OCUPADO
             const horarioOcupado = await db
                 .collection("horariosOcupados")
                 .doc(`${data}_${horario}`)
                 .get();
+
 
             if (horarioOcupado.exists) {
 
@@ -770,10 +838,14 @@ if (botao) {
                 botao.innerText = "Continuar";
 
                 return;
+
             }
+
 
             const user = firebase.auth().currentUser;
 
+
+            // DADOS DO AGENDAMENTO
             const agendamento = {
 
                 nomePaciente: nome,
@@ -781,11 +853,15 @@ if (botao) {
                 nomeBuscaPartes: gerarPartesNome(nome),
 
                 telefone: telefone,
+
                 finalidade: finalidade,
+
                 nomeParceiro: parceiro,
+
                 telefoneParceiro: telefoneParceiro,
 
                 dataConsulta: data,
+
                 horarioConsulta: horario,
 
                 pagamento: {
@@ -797,36 +873,46 @@ if (botao) {
                 },
 
                 criadoEm: firebase.firestore.FieldValue.serverTimestamp()
+
             };
+
 
             if (user) {
                 agendamento.userId = user.uid;
             }
 
-            // Salvar agendamento
+
+            // SALVAR AGENDAMENTO
             const documentoAgendamento = await db
                 .collection("agendamentos")
                 .add(agendamento);
 
-            // Registrar horário ocupado
+
+            // REGISTRAR HORÁRIO OCUPADO
             await db
                 .collection("horariosOcupados")
                 .doc(`${data}_${horario}`)
                 .set({
+
                     data: data,
+
                     horario: horario,
+
                     criadoEm: firebase.firestore.FieldValue.serverTimestamp()
+
                 });
 
-            // Mostrar comprovante
+
+            // MOSTRAR COMPROVANTE
             mostrarComprovante(
                 agendamento,
                 documentoAgendamento.id
             );
 
+
         } catch (error) {
 
-            console.error(error);
+            console.error("Erro ao salvar agendamento:", error);
 
             alert(
                 "Erro ao salvar agendamento. " +
@@ -835,8 +921,11 @@ if (botao) {
 
             botao.disabled = false;
             botao.innerText = "Continuar";
+
         }
+
     });
+
 }
 
 
@@ -853,6 +942,8 @@ window.addEventListener("load", () => {
     setTimeout(() => {
         tela.classList.add("saindo");
     }, 1900);
+
 });
 
-console.log("comprovante-cliente carregado");
+
+console.log("cliente_agendamento.js carregado");
