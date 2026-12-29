@@ -30,7 +30,7 @@ setInterval(atualizarDataHora, 1000);
 
 function copiarLink() {
 
-    const link = "https://padraopericiamedica.netlify.app/cliente_agendamento";
+    const link = "https://padraopericiamedica.com.br/cliente_agendamento.html";
 
 
     navigator.clipboard.writeText(link).then(() => {
